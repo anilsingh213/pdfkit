@@ -1,32 +1,36 @@
 # PDFKit
 
-A mobile-first, browser-based PDF utility. No account and no document upload: supported operations run locally in the user's browser.
+A clean, mobile-first PDF toolkit that runs entirely in your browser. Your documents stay on your device—there is no account, backend, or file upload.
 
 ## Live demo
-
-After GitHub Pages is enabled for this repository, the site is available at:
 
 https://anilsingh213.github.io/pdfkit/
 
 ## Features
 
-- Merge multiple PDFs
-- Convert PNG/JPEG images into a PDF
-- Rotate every page in a PDF by 90°
-- Extract the first page from each selected PDF
-- Responsive layout for mobile, tablet and desktop
-- Local file processing; files are not sent to a PDFKit server
+- **Merge PDFs** — combine multiple PDF documents into one file.
+- **Images to PDF** — convert PNG, JPEG, and WebP images into a PDF.
+- **Rotate PDF** — rotate every page of a PDF by 90 degrees.
+- **Extract pages** — export the first page from each selected PDF.
+- **Responsive UI** — designed for phones, tablets, and desktops.
+- **Privacy-first processing** — supported operations run locally in your browser.
 
-## Run locally
+## Use PDFKit
 
-Open `index.html` in a modern browser. The PDF library is loaded from a CDN, so an internet connection is required.
+Open the live demo, choose a tool, add your files, and create your PDF. Each file is limited to 50 MB. Keep the browser tab open while a tool is processing your documents.
 
-## Deploy with GitHub Pages
+## Technology
 
-In the repository, open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, select **main** and **/ (root)**, then save. GitHub will publish the site at the Live demo URL above.
+- HTML, CSS, and vanilla JavaScript
+- [pdf-lib](https://pdf-lib.js.org/) for PDF processing (loaded from CDN)
+- Google Fonts: DM Sans and Space Grotesk
 
-## Notes
+No build step or backend is required.
 
-- Maximum selected file size: 50 MB per file.
-- Merge and rotate accept PDFs; Images to PDF accepts PNG/JPEG; Extract pages exports the first page of each selected PDF.
-- PDFKit is a static frontend. It does not need a backend or environment variables.
+## Deployment
+
+The repository includes a GitHub Actions workflow that publishes the root of the `main` branch to GitHub Pages whenever changes are pushed. The workflow also attempts to enable Pages automatically.
+
+## Privacy
+
+PDFKit does not upload your documents to a server. Files are read and processed in your browser.
