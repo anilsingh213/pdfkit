@@ -1,36 +1,64 @@
 # PDFKit
 
-A clean, mobile-first PDF toolkit that runs entirely in your browser. Your documents stay on your device—there is no account, backend, or file upload.
+**PDFKit** is a light-first, responsive PDF workspace with practical document tools that run in the browser. No account or PDFKit server upload is required.
 
-## Live demo
+## Live site
 
 https://anilsingh213.github.io/pdfkit/
 
-## Features
+## Tools
 
-- **Merge PDFs** — combine multiple PDF documents into one file.
-- **Images to PDF** — convert PNG, JPEG, and WebP images into a PDF.
-- **Rotate PDF** — rotate every page of a PDF by 90 degrees.
-- **Extract pages** — export the first page from each selected PDF.
-- **Responsive UI** — designed for phones, tablets, and desktops.
-- **Privacy-first processing** — supported operations run locally in your browser.
+### Organize PDF
+- Merge multiple PDF files
+- Split a PDF by page range
+- Extract selected pages
+- Delete selected pages
+- Rotate all pages
+- Reorder pages using a custom page sequence
 
-## Use PDFKit
+### Convert PDF
+- Convert PNG, JPEG and WebP images into a PDF
+- Render PDF pages as PNG images (downloaded together as a ZIP)
+- Extract selectable text from a PDF into a TXT file
 
-Open the live demo, choose a tool, add your files, and create your PDF. Each file is limited to 50 MB. Keep the browser tab open while a tool is processing your documents.
+### Edit and sign
+- Add a text watermark to every page
+- Add page numbers with position and starting number controls
+- Add custom text to pages
+- Draw and place a signature on each page
+- Edit title, author, subject and keywords metadata
+
+### PDF utilities
+- Optimize/rewrite PDFs with PDF object streams (the result may or may not be smaller)
+- Inspect PDF page count, page dimensions, file size and metadata
+
+## Design and experience
+- Light theme by default, with an optional dark theme
+- Responsive desktop, tablet and mobile layouts
+- Font Awesome icons and searchable tool cards
+- Recent activity history stored locally in the browser
+- Drag-and-drop file selection
+- Per-file 50 MB limit
 
 ## Technology
-
-- HTML, CSS, and vanilla JavaScript
-- [pdf-lib](https://pdf-lib.js.org/) for PDF processing (loaded from CDN)
-- Google Fonts: DM Sans and Space Grotesk
-
-No build step or backend is required.
-
-## Deployment
-
-The repository includes a GitHub Actions workflow that publishes the root of the `main` branch to GitHub Pages whenever changes are pushed. The workflow also attempts to enable Pages automatically.
+- HTML, CSS and vanilla JavaScript
+- [pdf-lib](https://pdf-lib.js.org/) for PDF editing and generation
+- [PDF.js](https://mozilla.github.io/pdf.js/) for PDF text extraction and page rendering
+- [JSZip](https://stuk.github.io/jszip/) for bundling rendered pages
+- Font Awesome 6 Free icons
 
 ## Privacy
+PDFKit has no application backend. Supported file operations happen locally in your browser. Recent activity stores file names and timestamps in local browser storage; it does not store document contents. External CDN libraries and Google Fonts are loaded over the internet.
 
-PDFKit does not upload your documents to a server. Files are read and processed in your browser.
+## Important limitations
+- PDF-to-text extracts selectable text; it does not perform OCR on scanned image-only pages.
+- PDF optimization rewrites the PDF structure but cannot guarantee a smaller file.
+- Digital certificate signatures, password encryption/decryption, redaction, OCR, advanced form editing and Office-format conversion are not implemented.
+- A drawn signature is a visual mark, not a certificate-backed digital signature or identity verification.
+- Large PDFs can use substantial browser memory. Keep the tab open until processing finishes.
+
+## Deployment
+The GitHub Actions workflow at `.github/workflows/deploy-pages.yml` publishes the repository root to GitHub Pages on pushes to `main` and supports manual workflow dispatch. The workflow requests Pages enablement; repository Pages permissions and the first deployment may still need to be confirmed in GitHub Settings.
+
+## Local use
+Open `index.html` in a modern browser with an internet connection so the external libraries and fonts can load.
