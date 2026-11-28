@@ -68,7 +68,7 @@ body.dark{color-scheme:dark;--bg:#111827;--surface:#1b2536;--surface2:#202c40;--
 <script>
 (function(){
 'use strict';
-const PDFLib=window.PDFLib, pdfjs=window['pdfjs-dist/build/pdf'];if(pdfjs)pdfjs.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const PDFLib=window.PDFLib, pdfjs=window.pdfjsLib||window['pdfjs-dist/build/pdf'];if(pdfjs)pdfjs.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const $=id=>document.getElementById(id), state={tool:null,files:[],signature:null,history:[]};
 const specs={
 merge:['Merge PDF','Combine multiple PDF files in the order shown.','PDF files',true],
